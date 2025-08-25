@@ -1,0 +1,63 @@
+{
+  "name": "jdxp-test-automation-playwright-bdd",
+  "version": "1.0.0",
+  "description": "JDXP Test Automation with Playwright BDD",
+  "main": "",
+  "scripts": {
+    "bdd:generate": "npx bddgen",
+    "bdd:membership": "npx bddgen && npx playwright test --config test/Modules/membership/playwright.config.ts",
+    "bdd:membership:dev": "cross-env BASE_URL=https://jdxp.nginxdev.egovja.com npm run bdd:membership",
+    "bdd:membership:qa": "cross-env BASE_URL=https://jdxp.appsqa.egovja.com npm run bdd:membership",
+    "bdd:membership:sandbox": "cross-env BASE_URL=https://jdxp.appsandbox.egovja.com npm run bdd:membership",
+    "test:email": "npx ts-node test/utils/email/email-test.ts",
+    "test:email:unique": "npx ts-node test/utils/email/test-unique-system.ts",
+    "test:uuid:patterns": "npx ts-node test/utils/email/test-uuid-patterns.ts",
+    "test:email:integration": "npx ts-node test/utils/email/test-mailslurp-integration.ts",
+    "bdd:membership:prepod": "cross-env BASE_URL=https://jdxp.appspreprod.egovja.com npm run bdd:membership",
+    "bdd:membership:headless": "cross-env HEADLESS=true npm run bdd:membership",
+    "bdd:membership:headed": "cross-env HEADLESS=false npm run bdd:membership",
+    "bdd:accreditation": "npx bddgen && npx playwright test --config test/Modules/third-party-accreditation/playwright.config.ts",
+    "bdd:accreditation:dev": "cross-env BASE_URL=https://jdxp.nginxdev.egovja.com npm run bdd:accreditation",
+    "bdd:accreditation:qa": "cross-env BASE_URL=https://jdxp.appsqa.egovja.com npm run bdd:accreditation",
+    "bdd:accreditation:sandbox": "cross-env BASE_URL=https://jdxp.appsandbox.egovja.com npm run bdd:accreditation",
+    "bdd:accreditation:prepod": "cross-env BASE_URL=https://jdxp.appspreprod.egovja.com npm run bdd:accreditation",
+    "bdd:accreditation:headless": "cross-env HEADLESS=true npm run bdd:accreditation",
+    "bdd:accreditation:headed": "cross-env HEADLESS=false npm run bdd:accreditation",
+    "bdd:all": "npm run bdd:membership && npm run bdd:accreditation",
+    "test:install": "npx playwright install",
+    "test:debug": "npx playwright test --debug",
+    "test:ui": "npx playwright test --ui",
+    "test:report": "npx playwright show-report",
+    "clean": "rimraf test-results .generated",
+    "lint": "eslint . --ext .ts",
+    "lint:fix": "eslint . --ext .ts --fix"
+  },
+  "keywords": [
+    "playwright",
+    "bdd",
+    "typescript",
+    "e2e",
+    "testing",
+    "jdxp"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.50.1",
+    "@types/node": "^22.13.5",
+    "@types/uuid": "^10.0.0",
+    "cross-env": "^7.0.3",
+    "playwright": "^1.50.1",
+    "playwright-bdd": "^7.4.1",
+    "rimraf": "^6.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.2"
+  },
+  "dependencies": {
+    "axios": "^1.9.0",
+    "dotenv": "^16.5.0",
+    "mailosaur": "^8.8.1",
+    "mailslurp-client": "^15.24.2",
+    "uuid": "^11.1.0"
+  }
+}
